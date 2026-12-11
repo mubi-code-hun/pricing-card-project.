@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reusable Pricing Card</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 40px 20px;
+        }
+
+        .pricing {
+            width: 100%;
+            max-width: 350px;
+            margin: 40px auto;
+            background: #fff;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .title {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: #222;
+        }
+
+        .price {
+            font-size: 22px;
+            font-weight: bold;
+            color: #16a34a;
+        }
+
+        .features {
+            list-style: none;
+            padding: 0;
+            margin: 20px 0;
+            text-align: left;
+        }
+
+        .features li {
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+            color: #444;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            background: #2563eb;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            margin-top: 15px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background: #1d4ed8;
+        }
+
+        .btn:focus-visible {
+            outline: 3px solid #93c5fd;
+            outline-offset: 3px;
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 20px 15px;
+            }
+
+            .pricing {
+                margin: 20px auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="pricing-container"></div>
+
+    <script>
+        // Reusable Pricing Card Component
+        function Card(title, price, features) {
+            const card = document.createElement("div");
+            card.className = "pricing";
+
+            // Card title
+            const heading = document.createElement("h2");
+            heading.className = "title";
+            heading.textContent = title;
+
+            // Card price
+            const priceElement = document.createElement("p");
+            priceElement.className = "price";
+            priceElement.textContent = price;
+
+            // Features list
+            const featureList = document.createElement("ul");
+            featureList.className = "features";
+
+            features.forEach(function(feature) {
+                const item = document.createElement("li");
+                item.textContent = feature;
+                featureList.appendChild(item);
+            });
+
+            // Start Trial button
+            const button = document.createElement("button");
+            button.className = "btn";
+            button.textContent = "Start Trial";
+
+            // Button functionality
+            button.addEventListener("click", function() {
+                alert("You selected the " + title + "!");
+            });
+
+            // Add elements to card
+            card.appendChild(heading);
+            card.appendChild(priceElement);
+            card.appendChild(featureList);
+            card.appendChild(button);
+
+            return card;
+        }
+
+        // Display the reusable pricing card
+        const container = document.getElementById("pricing-container");
+
+        // Display all three pricing cards
+
+container.appendChild(
+    Card("Basic Plan", "$9.99 /month", [
+        "1 GB Storage",
+        "Basic Support",
+        "All Core Features"
+    ])
+);
+
+container.appendChild(
+    Card("Standard Plan", "$19.99 /month", [
+        "10 GB Storage",
+        "Priority Support",
+        "Advanced Features"
+    ])
+);
+
+container.appendChild(
+    Card("Premium Plan", "$29.99 /month", [
+        "100 GB Storage",
+        "24/7 Support",
+        "Unlimited Access"
+    ])
+);
+    </script>
+
+</body>
+</html>
